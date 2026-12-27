@@ -1414,6 +1414,52 @@ renderSetupLists();
     };
   })();
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+  const app = initializeApp({
+    databaseURL: "https://games-2a8d0-default-rtdb.firebaseio.com"
+  });
+  const db = getDatabase(app);
+
+  const bar = document.createElement("div");
+  bar.style.cssText =
+    "position:sticky;top:0;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:#0f172a;color:#fff;font-family:sans-serif;";
+  bar.innerHTML = `
+    <span style="font-weight:700;">🌐 غرف أونلاين:</span>
+    <input id="qRoomInput" type="text" placeholder="رمز الغرفة" style="padding:7px 10px;border-radius:8px;border:0;width:120px;color:#0f172a;" />
+    <button id="qCreateBtn" type="button" style="padding:7px 12px;border-radius:8px;border:0;background:#0284c7;color:#fff;font-weight:700;">إنشاء</button>
+    <button id="qJoinBtn" type="button" style="padding:7px 12px;border-radius:8px;border:0;background:#16a34a;color:#fff;font-weight:700;">دخول</button>
+    <span id="qRoomMsg" style="font-size:13px;color:#e2e8f0;">جاهز</span>
+  `;
+  document.body.prepend(bar);
+
+  const input = document.getElementById("qRoomInput");
+  const msg = document.getElementById("qRoomMsg");
+  let unsub = null;
+
+  document.getElementById("qCreateBtn").onclick = async () => {
+    const code = (input.value.trim() || String(Math.floor(1000 + Math.random() * 9000))).toUpperCase();
+    input.value = code;
+    await set(ref(db, "rooms/" + code), { createdAt: Date.now() });
+    if (typeof unsub === "function") unsub();
+    unsub = onValue(ref(db, "rooms/" + code), () => {
+      msg.textContent = "غرفة: " + code + " (أرسل الرمز لأخوياك)";
+    });
+  };
+
+  document.getElementById("qJoinBtn").onclick = async () => {
+    const code = input.value.trim().toUpperCase();
+    if (!code) return (msg.textContent = "اكتب الرمز أولاً");
+    const snap = await get(ref(db, "rooms/" + code));
+    if (!snap.exists()) return (msg.textContent = "الغرفة غير موجودة");
+    if (typeof unsub === "function") unsub();
+    unsub = onValue(ref(db, "rooms/" + code), () => {
+      msg.textContent = "متصل بالغرفة: " + code;
+    });
+  };
+</script>
   
 </body>
 </html>
