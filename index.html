@@ -1232,6 +1232,40 @@
     }
 
     renderSetupLists();
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+  const firebaseConfig = {
+    databaseURL: "https://games-2a8d0-default-rtdb.firebaseio.com"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.firebaseRooms = {
+    createRoom(roomCode, data = {}) {
+      return set(ref(db, "rooms/" + roomCode), {
+        createdAt: Date.now(),
+        ...data
+      });
+    },
+    async joinRoom(roomCode) {
+      const snap = await get(ref(db, "rooms/" + roomCode));
+      return snap.exists() ? snap.val() : null;
+    },
+    updateRoom(roomCode, data) {
+      return set(ref(db, "rooms/" + roomCode), data);
+    },
+    listenRoom(roomCode, callback) {
+      return onValue(ref(db, "rooms/" + roomCode), (snap) => {
+        callback(snap.val());
+      });
+    }
+  };
+</script>
+    
   </script>
+  
 </body>
 </html>
