@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>منصة التحدي والألعاب</title>
+  <style>
+    :root {
+      --bg-1: #f4f7fb;
+      --bg-2: #e9eff8;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #526075;
+      --primary: #4f46e5;
+      --primary-2: #7c3aed;
+      --accent: #0284c7;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(2, 132, 199, 0.11), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.09), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .choice-btn.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(2, 132, 199, 0.12));
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill button {
+      background: rgba(220, 38, 38, 0.12);
+      border: none;
+      color: #b91c1c;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .timer-box {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent);
+      background: rgba(2, 132, 199, 0.1);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(2, 132, 199, 0.28);
+    }
+
+    .letter-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--warning), #ea580c);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.25);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cat-box {
+      background: #f8fafc;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .cat-box label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .option-btn.correct {
+      background: rgba(5, 150, 105, 0.16);
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .option-btn.wrong {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      text-align: right;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      color: var(--text);
+    }
+
+    .msg.ok {
+      background: rgba(5, 150, 105, 0.13);
+      border-color: rgba(5, 150, 105, 0.35);
+      color: #065f46;
+    }
+
+    .msg.bad {
+      background: rgba(220, 38, 38, 0.12);
+      border-color: rgba(220, 38, 38, 0.35);
+      color: #991b1b;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🎮</div>
+        <div>
+          <h1>منصة التحدي والألعاب</h1>
+          <p>لعب فردي بلا حد + فرق (2 إلى 6) + 4 مستويات صعوبة</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت شغال</button>
+        <button class="btn btn-ghost" onclick="goHome()">🏠 الإعدادات</button>
+      </div>
+    </header>
+
+    <section id="setupScreen">
+      <div class="card">
+        <h2 class="section-title">1. اختر اللعبة</h2>
+        <div class="grid-4" id="gameSelectGrid">
+          <button class="choice-btn active" data-game="ihnb" onclick="selectGame('ihnb')">🔤 إنسان - حيوان - نبات - جماد - بلاد</button>
+          <button class="choice-btn" data-game="charades" onclick="selectGame('charades')">🎭 بدون كلام (3 راوندات - فرق فقط)</button>
+          <button class="choice-btn" data-game="trivia" onclick="selectGame('trivia')">🧠 أسئلة عامة (3 راوندات - 4 خيارات)</button>
+          <button class="choice-btn" data-game="riddles" onclick="selectGame('riddles')">🧩 ألغاز وفوازير (3 محاولات)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">2. مستوى الصعوبة</h2>
+        <div class="grid-4" id="diffSelectGrid">
+          <button class="choice-btn active" data-diff="easy" onclick="selectDifficulty('easy')">🟢 سهل (45 ث)</button>
+          <button class="choice-btn" data-diff="medium" onclick="selectDifficulty('medium')">🟡 متوسط (35 ث)</button>
+          <button class="choice-btn" data-diff="hard" onclick="selectDifficulty('hard')">🟠 صعب (25 ث)</button>
+          <button class="choice-btn" data-diff="impossible" onclick="selectDifficulty('impossible')">🔴 مستحيل (15 ث)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">3. نظام اللعب (فردي بلا حد أو فرق من 2 إلى 6)</h2>
+        <div class="grid-2">
+          <button class="choice-btn active" id="modeSoloBtn" onclick="setMode('solo')">👤 لعب فردي (كل واحد لحاله - بدون حد)</button>
+          <button class="choice-btn" id="modeTeamBtn" onclick="setMode('team')">👥 لعب فرق (من 2 إلى 6 فرق فقط)</button>
+        </div>
+
+        <div id="soloPanel" style="margin-top: 14px;">
+          <div class="inline-form">
+            <input type="text" id="soloNameInput" placeholder="اكتب اسم اللاعب وأضفه..." onkeydown="if(event.key==='Enter') addSoloPlayer()" />
+            <button class="btn btn-success" onclick="addSoloPlayer()">+ إضافة لاعب</button>
+          </div>
+          <div class="pill-row" id="soloList"></div>
+        </div>
+
+        <div id="teamPanel" class="hidden" style="margin-top: 14px;">
+          <div class="inline-form">
+            <input type="text" id="teamNameInput" placeholder="اسم الفريق (الحد الأقصى 6 فرق)..." onkeydown="if(event.key==='Enter') addTeam()" />
+            <button class="btn btn-success" onclick="addTeam()">+ إضافة فريق</button>
+          </div>
+          <div class="pill-row" id="teamList"></div>
+        </div>
+
+        <div id="setupMsg" class="msg hidden"></div>
+
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn" style="padding: 13px 24px; font-size: 1.05rem;" onclick="startGame()">🚀 ابدأ اللعب الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="playScreen" class="hidden">
+      <div class="status-banner">
+        <div>
+          <div id="roundBadge" style="font-size: 0.88rem; color: var(--muted); font-weight: 800;"></div>
+          <div id="turnBadge" style="font-size: 1.2rem; font-weight: 900; margin-top: 2px;"></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="timer-box" id="timerDisplay">45ث</div>
+          <button class="btn btn-ghost" onclick="togglePause()">⏸️ إيقاف/متابعة</button>
+        </div>
+      </div>
+
+      <div class="card" id="gameStage"></div>
+
+      <div class="card">
+        <h3 class="section-title">📊 جدول النقاط والراوندات</h3>
+        <div id="scoreboardContainer"></div>
+      </div>
+    </section>
+
+    <section id="endScreen" class="hidden">
+      <div class="card">
+        <h2 class="section-title">🏆 النتائج النهائية</h2>
+        <div id="podiumContainer"></div>
+        <div id="tieBreakerBox" class="hidden" style="margin-top: 16px;"></div>
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-success" onclick="startGame()">🔄 لعب مرة أخرى</button>
+          <button class="btn btn-ghost" onclick="goHome()">🏠 تغيير الإعدادات</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq = 520, duration = 0.14, type = 'sine', gainVal = 0.25) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function sfxClick() { playTone(620, 0.08, 'triangle', 0.22); }
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0.28);
+      setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.28), 110);
+      setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.3), 220);
+    }
+    function sfxWrong() {
+      playTone(240, 0.18, 'sawtooth', 0.25);
+      setTimeout(() => playTone(170, 0.25, 'sawtooth', 0.25), 160);
+    }
+    function sfxWin() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => setTimeout(() => playTone(n, 0.18, 'triangle', 0.28), idx * 120));
+    }
+
+    document.addEventListener('pointerdown', () => getAudioCtx(), { once: false });
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = soundEnabled ? '🔊 الصوت شغال' : '🔇 الصوت مكتوم';
+      if (soundEnabled) sfxClick();
+    }
+
+    const DIFFICULTIES = {
+      easy: { label: 'سهل', time: 45 },
+      medium: { label: 'متوسط', time: 35 },
+      hard: { label: 'صعب', time: 25 },
+      impossible: { label: 'مستحيل', time: 15 }
+    };
+
+    const ARABIC_LETTERS = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ر', 'ز', 'س', 'ش', 'ص', 'ع', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و'];
+
+    const CHARADES_BANK = {
+      easy: ['سباحة', 'قيادة سيارة', 'أكل بيتزا', 'عزف جيتار', 'نوم عميق', 'تصوير بالكاميرا', 'قفز بالحبل', 'كتابة رسالة'],
+      medium: ['إطفاء حريق', 'تسلق جبل', 'طبخ كبسة', 'صيد سمك', 'ركوب خيل', 'تنظيف الأسنان', 'انتظار باص', 'قراءة كتاب'],
+      hard: ['إصلاح سيارة معطلة', 'التمثيل تحت المطر', 'المشي على حبل مشدود', 'البحث عن مفتاح ضائع', 'التزلج على الجليد', 'التقاط صورة سيلفي', 'حمل صندوق ثقيل', 'الاستعداد لاختبار'],
+      impossible: ['رواد فضاء يمشون على القمر', 'مصارعة تمساح في نهر', 'صانع ساعات يركب عقارب دقيقة', 'غواص يكتشف كنزاً في قاع البحر', 'قائد أوركسترا أمام جمهور ضخم', 'رسام يرسم لوحة في عاصفة']
+    };
+
+    const TRIVIA_BANK = {
+      easy: [
+        { q: 'ما هو أكبر كوكب في المجموعة الشمسية؟', options: ['المشتري', 'المريخ', 'عطارد', 'زحل'], ans: 'المشتري' },
+        { q: 'كم عدد أيام الأسبوع؟', options: ['7 أيام', '5 أيام', '6 أيام', '8 أيام'], ans: '7 أيام' },
+        { q: 'ما هو الحيوان الأسرع على اليابسة؟', options: ['الفهد', 'الأسد', 'الحصان', 'الغزال'], ans: 'الفهد' },
+        { q: 'ما هي عاصمة المملكة العربية السعودية؟', options: ['الرياض', 'جدة', 'الدمام', 'مكة'], ans: 'الرياض' },
+        { q: 'كم عدد ألوان قوس المطر التقليدية؟', options: ['7 ألوان', '4 ألوان', '5 ألوان', '9 ألوان'], ans: '7 ألوان' },
+        { q: 'ما هو العضو المسؤول عن ضخ الدم في جسم الإنسان؟', options: ['القلب', 'الرئة', 'المعدة', 'الكبد'], ans: 'القلب' }
+      ],
+      medium: [
+        { q: 'ما هو أعمق محيط على سطح الأرض؟', options: ['المحيط الهادئ', 'المحيط الأطلسي', 'المحيط الهندي', 'المحيط المتجمد'], ans: 'المحيط الهادئ' },
+        { q: 'في أي قارة تقع دولة البرازيل؟', options: ['أمريكا الجنوبية', 'أمريكا الشمالية', 'أوروبا', 'أفريقيا'], ans: 'أمريكا الجنوبية' },
+        { q: 'ما هو العنصر الكيميائي الذي رمزه (O)؟', options: ['الأكسجين', 'الذهب', 'الحديد', 'الكربون'], ans: 'الأكسجين' },
+        { q: 'كم عدد سور القرآن الكريم؟', options: ['114 سورة', '112 سورة', '116 سورة', '110 سورة'], ans: '114 سورة' },
+        { q: 'ما هي أطول نهر في العالم؟', options: ['نهر النيل', 'نهر الأمازون', 'نهر الفرات', 'نهر الدانوب'], ans: 'نهر النيل' },
+        { q: 'ما هو الغاز الأكثر وفرة في الغلاف الجوي للأرض؟', options: ['النيتروجين', 'الأكسجين', 'ثاني أكسيد الكربون', 'الهيليوم'], ans: 'النيتروجين' }
+      ],
+      hard: [
+        { q: 'ما هي أصغر دولة في العالم من حيث المساحة؟', options: ['الفاتيكان', 'موناكو', 'سان مارينو', 'البحرين'], ans: 'الفاتيكان' },
+        { q: 'من هو العالم الذي وضع قانون الجاذبية العام؟', options: ['إسحاق نيوتن', 'ألبرت أينشتاين', 'غاليليو', 'نيكولا تسلا'], ans: 'إسحاق نيوتن' },
+        { q: 'ما هو أصلب معدن طبيعي معروف؟', options: ['الألماس', 'الحديد', 'التيتانيوم', 'الكوارتز'], ans: 'الألماس' },
+        { q: 'كم عدد عظام جسم الإنسان البالغ تقريباً؟', options: ['206 عظمة', '186 عظمة', '246 عظمة', '150 عظمة'], ans: '206 عظمة' },
+        { q: 'ما هي اللغة الأكثر تحدثاً في العالم كلفة أم؟', options: ['الصينية الماندرين', 'الإسبانية', 'الإنجليزية', 'العربية'], ans: 'الصينية الماندرين' },
+        { q: 'ما هو الكوكب المعروف بالكوكب الأحمر؟', options: ['المريخ', 'الزهرة', 'أورانوس', 'نبتون'], ans: 'المريخ' }
+      ],
+      impossible: [
+        { q: 'كم تبلغ سرعة الضوء في الفراغ تقريباً؟', options: ['300,000 كم/ث', '150,000 كم/ث', '30,000 كم/ث', '1,000,000 كم/ث'], ans: '300,000 كم/ث' },
+        { q: 'ما هو أعمق خندق بحري في العالم؟', options: ['خندق ماريانا', 'خندق بورتوريكو', 'خندق جاوة', 'خندق تونغا'], ans: 'خندق ماريانا' },
+        { q: 'في أي عام هبط الإنسان لأول مرة على سطح القمر؟', options: ['1969م', '1965م', '1972م', '1959م'], ans: '1969م' },
+        { q: 'ما هو العنصر الأثقل طبيعياً حسب العدد الذري؟', options: ['اليورانيوم', 'الرصاص', 'البلاتين', 'الزئبق'], ans: 'اليورانيوم' },
+        { q: 'ما هي أسرع طائرة مأهولة في التاريخ؟', options: ['X-15', 'كونكورد', 'SR-71 بلاكبيرد', 'F-15'], ans: 'X-15' },
+        { q: 'كم يستغرق ضوء الشمس للوصول إلى الأرض تقريباً؟', options: ['8 دقائق و20 ثانية', 'ثانيتان', 'ساعة واحدة', '24 ساعة'], ans: '8 دقائق و20 ثانية' }
+      ]
+    };
+
+    const RIDDLES_BANK = {
+      easy: [
+        { q: 'شيء يمشي بلا رجلين ويبكي بلا عينين، ما هو؟', ans: 'السحاب', keywords: ['سحاب', 'غيم', 'غيوم'] },
+        { q: 'له أوراق وما هو بنبات، وله جلد وما هو بحيوان، ما هو؟', ans: 'الكتاب', keywords: ['كتاب', 'مصحف', 'دفتر'] },
+        { q: 'أسود في السوق، أحمر في البيت، ما هو؟', ans: 'الفحم', keywords: ['فحم'] },
+        { q: 'له أسنان ولا يعض، ما هو؟', ans: 'المشط', keywords: ['مشط', 'منشار'] }
+      ],
+      medium: [
+        { q: 'كلما زاد نقص، ما هو؟', ans: 'العمر', keywords: ['عمر', 'العمر', 'حفرة'] },
+        { q: 'يسمع بلا أذن ويتكلم بلا لسان، ما هو؟', ans: 'الهاتف', keywords: ['هاتف', 'جوال', 'تلفون', 'موبايل'] },
+        { q: 'له عين واحدة ولا يرى، ما هو؟', ans: 'الإبرة', keywords: ['ابرة', 'إبرة'] },
+        { q: 'يدخل الماء ولا يبتل، ما هو؟', ans: 'الضوء', keywords: ['ضوء', 'نور', 'ظل'] }
+      ],
+      hard: [
+        { q: 'شيء تملكه أنت ولكن يستخدمه الناس أكثر منك، ما هو؟', ans: 'اسمك', keywords: ['اسم', 'اسمي', 'اسمك'] },
+        { q: 'كلما أخذت منه كبر، ما هو؟', ans: 'الحفرة', keywords: ['حفرة'] },
+        { q: 'له رأس ولا عقل له، وله ساق ولا قدم له، ما هو؟', ans: 'الدبوس', keywords: ['دبوس', 'مسمار'] },
+        { q: 'أخضر في الأرض، أسود في السوق، أحمر في البيت، ما هو؟', ans: 'الشاي', keywords: ['شاي'] }
+      ],
+      impossible: [
+        { q: 'ما هو الشيء الذي إذا نطقت به انكسر؟', ans: 'الصمت', keywords: ['صمت', 'سكوت'] },
+        { q: 'ما هو الشيء الذي يرافقك في كل مكان ولا يمكنك لمسه؟', ans: 'الظل', keywords: ['ظل', 'خيال'] },
+        { q: 'ما هو الشيء الذي له رقبة ولا رأس له؟', ans: 'الزجاجة', keywords: ['زجاجة', 'قارورة', 'قميص'] },
+        { q: 'ما هو الشيء الذي يبدأ بحرف التاء وينتهي بحرف التاء وفيه ألف؟', ans: 'تابوت', keywords: ['تابوت'] }
+      ]
+    };
+
+    const state = {
+      game: 'ihnb',
+      difficulty: 'easy',
+      mode: 'solo',
+      soloPlayers: ['لاعب 1', 'لاعب 2'],
+      teams: ['الفريق الأول', 'الفريق الثاني'],
+      participants: [],
+      currentRound: 1,
+      turnIndex: 0,
+      timer: 45,
+      timerId: null,
+      paused: false,
+      currentLetter: 'أ',
+      riddleIndex: 0,
+      riddleAttempts: 3,
+      riddleSolved: false,
+      riddleFailed: false,
+      currentRiddle: null,
+      triviaIndex: 0,
+      currentTrivia: null,
+      triviaAnswered: false,
+      charadesWord: '',
+      tieParticipants: [],
+      tieRound: 1
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي');
+    }
+
+    function showSetupMsg(text, isError = true) {
+      const box = document.getElementById('setupMsg');
+      box.textContent = text;
+      box.className = `msg ${isError ? 'bad' : 'ok'}`;
+      box.classList.remove('hidden');
+    }
+
+    function hideSetupMsg() {
+      document.getElementById('setupMsg').classList.add('hidden');
+    }
+
+    function selectGame(gameKey) {
+      sfxClick();
+      state.game = gameKey;
+      document.querySelectorAll('#gameSelectGrid .choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.game === gameKey);
+      });
+
+      if (gameKey === 'charades') {
+        setMode('team', true);
+      } else if (gameKey === 'ihnb') {
+        setMode('solo', true);
+      }
+      hideSetupMsg();
+    }
+
+    function selectDifficulty(diffKey) {
+      sfxClick();
+      state.difficulty = diffKey;
+      document.querySelectorAll('#diffSelectGrid .choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.diff === diffKey);
+      });
+    }
+
+    function setMode(modeKey, silent = false) {
+      if (!silent) sfxClick();
+      if (modeKey === 'solo' && state.game === 'charades') {
+        showSetupMsg('لعبة «بدون كلام» للفرق فقط (من 2 إلى 6 فرق). تم اختيار نظام الفرق تلقائياً.');
+        modeKey = 'team';
+      }
+      if (modeKey === 'team' && state.game === 'ihnb') {
+        showSetupMsg('لعبة «إنسان - حيوان - نبات - جماد - بلاد» للعب الفردي فقط. تم اختيار اللعب الفردي تلقائياً.');
+        modeKey = 'solo';
+      }
+
+      state.mode = modeKey;
+      document.getElementById('modeSoloBtn').classList.toggle('active', modeKey === 'solo');
+      document.getElementById('modeTeamBtn').classList.toggle('active', modeKey === 'team');
+      document.getElementById('soloPanel').classList.toggle('hidden', modeKey !== 'solo');
+      document.getElementById('teamPanel').classList.toggle('hidden', modeKey !== 'team');
+      renderSetupLists();
+    }
+
+    function addSoloPlayer() {
+      sfxClick();
+      const input = document.getElementById('soloNameInput');
+      const name = input.value.trim() || `لاعب ${state.soloPlayers.length + 1}`;
+      state.soloPlayers.push(name);
+      input.value = '';
+      hideSetupMsg();
+      renderSetupLists();
+    }
+
+    function removeSoloPlayer(idx) {
+      sfxClick();
+      state.soloPlayers.splice(idx, 1);
+      renderSetupLists();
+    }
+
+    function addTeam() {
+      sfxClick();
+      if (state.teams.length >= 6) {
+        showSetupMsg('الحد الأقصى للفرق هو 6 فرق فقط.');
+        return;
+      }
+      const input = document.getElementById('teamNameInput');
+      const name = input.value.trim() || `الفريق ${state.teams.length + 1}`;
+      state.teams.push(name);
+      input.value = '';
+      hideSetupMsg();
+      renderSetupLists();
+    }
+
+    function removeTeam(idx) {
+      sfxClick();
+      state.teams.splice(idx, 1);
+      renderSetupLists();
+    }
+
+    function renderSetupLists() {
+      const soloList = document.getElementById('soloList');
+      soloList.innerHTML = state.soloPlayers.map((p, i) => `
+        <span class="pill">${escapeHtml(p)} <button onclick="removeSoloPlayer(${i})" title="حذف">×</button></span>
+      `).join('');
+
+      const teamList = document.getElementById('teamList');
+      teamList.innerHTML = state.teams.map((t, i) => `
+        <span class="pill">${escapeHtml(t)} <button onclick="removeTeam(${i})" title="حذف">×</button></span>
+      `).join('');
+    }
+
+    function goHome() {
+      sfxClick();
+      stopTimer();
+      document.getElementById('playScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    function startGame() {
+      sfxClick();
+      stopTimer();
+      hideSetupMsg();
+
+      if (state.mode === 'solo') {
+        if (state.soloPlayers.length < 1) {
+          showSetupMsg('أضف لاعباً واحداً على الأقل للبدء.');
+          return;
+        }
+        state.participants = state.soloPlayers.map(name => ({
+          name,
+          total: 0,
+          rounds: [0, 0, 0]
+        }));
+      } else {
+        if (state.teams.length < 2) {
+          showSetupMsg('لعب الفرق يحتاج من 2 إلى 6 فرق. أضف فريقاً آخر.');
+          return;
+        }
+        if (state.teams.length > 6) {
+          showSetupMsg('الحد الأقصى للفرق هو 6 فرق فقط.');
+          return;
+        }
+        state.participants = state.teams.map(name => ({
+          name,
+          total: 0,
+          rounds: [0, 0, 0]
+        }));
+      }
+
+      state.currentRound = 1;
+      state.turnIndex = 0;
+      state.riddleIndex = 0;
+      state.triviaIndex = 0;
+      state.paused = false;
+
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('playScreen').classList.remove('hidden');
+
+      startTurn();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timer = DIFFICULTIES[state.difficulty].time;
+      state.paused = false;
+      updateTimerDisplay();
+
+      state.timerId = setInterval(() => {
+        if (state.paused) return;
+        state.timer -= 1;
+        updateTimerDisplay();
+        if (state.timer <= 5 && state.timer > 0) {
+          playTone(880, 0.06, 'sine', 0.14);
+        }
+        if (state.timer <= 0) {
+          stopTimer();
+          sfxWrong();
+          handleTimeUp();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function togglePause() {
+      sfxClick();
+      state.paused = !state.paused;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timerDisplay').textContent = `${state.timer}ث`;
+    }
+
+    function handleTimeUp() {
+      if (state.game === 'ihnb') {
+        checkIhnbAnswers(true);
+      } else if (state.game === 'charades' || state.game === 'trivia') {
+        advanceTurn();
+      } else if (state.game === 'riddles') {
+        state.riddleFailed = true;
+        renderRiddleStage(true);
+      }
+    }
+
+    function addScore(pIndex, points, roundNum = state.currentRound) {
+      const p = state.participants[pIndex];
+      if (!p) return;
+      p.total += points;
+      const rIdx = Math.min(Math.max(roundNum - 1, 0), 2);
+      p.rounds[rIdx] += points;
+    }
+
+    function advanceTurn() {
+      stopTimer();
+      const totalParticipants = state.participants.length;
+      const usesThreeRounds = (state.game === 'charades' || state.game === 'trivia');
+
+      if (usesThreeRounds) {
+        if (state.turnIndex + 1 < totalParticipants) {
+          state.turnIndex += 1;
+          startTurn();
+        } else {
+          if (state.currentRound < 3) {
+            state.currentRound += 1;
+            state.turnIndex = 0;
+            startTurn();
+          } else {
+            finishGame();
+          }
+        }
+      } else {
+        if (state.turnIndex + 1 < totalParticipants) {
+          state.turnIndex += 1;
+          startTurn();
+        } else {
+          finishGame();
+        }
+      }
+    }
+
+    function startTurn() {
+      const currentP = state.participants[state.turnIndex];
+      const usesThreeRounds = (state.game === 'charades' || state.game === 'trivia');
+
+      document.getElementById('roundBadge').textContent = usesThreeRounds
+        ? `الراوند ${state.currentRound} من 3 — مستوى: ${DIFFICULTIES[state.difficulty].label}`
+        : `جولة فردية — مستوى: ${DIFFICULTIES[state.difficulty].label}`;
+
+      document.getElementById('turnBadge').textContent = `🎯 الدور الآن على: ${currentP.name}`;
+
+      renderScoreboard();
+      startTimer();
+
+      if (state.game === 'ihnb') {
+        renderIhnbStage();
+      } else if (state.game === 'charades') {
+        renderCharadesStage();
+      } else if (state.game === 'trivia') {
+        renderTriviaStage();
+      } else if (state.game === 'riddles') {
+        renderRiddleStage(false);
+      }
+    }
+
+    function renderIhnbStage() {
+      state.currentLetter = ARABIC_LETTERS[Math.floor(Math.random() * ARABIC_LETTERS.length)];
+      const categories = ['إنسان', 'حيوان', 'نبات', 'جماد', 'بلاد'];
+
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" style="margin:0;">إنسان - حيوان - نبات - جماد - بلاد</h2>
+            <p style="margin:4px 0 0; color:var(--muted);">اكتب كلمة تبدأ بالحرف المطلوب في كل خانة (كل خانة صحيحة = 10 نقاط)</p>
+          </div>
+          <div class="letter-badge">${escapeHtml(state.currentLetter)}</div>
+        </div>
+
+        <div class="cat-grid">
+          ${categories.map((cat, i) => `
+            <div class="cat-box">
+              <label for="ihnb_${i}">${cat}</label>
+              <input type="text" id="ihnb_${i}" placeholder="يبدأ بـ ${escapeHtml(state.currentLetter)}" autocomplete="off" />
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="margin-top: 16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-success" onclick="checkIhnbAnswers(false)">✅ تحقق واحسب النقاط</button>
+        </div>
+        <div id="ihnbFeedback" class="msg hidden"></div>
+      `;
+    }
+
+    function checkIhnbAnswers(isTimeout = false) {
+      stopTimer();
+      const categories = ['إنسان', 'حيوان', 'نبات', 'جماد', 'بلاد'];
+      const targetStart = normalizeText(state.currentLetter);
+      let earned = 0;
+      const details = [];
+
+      categories.forEach((cat, i) => {
+        const input = document.getElementById(`ihnb_${i}`);
+        const rawVal = input ? input.value.trim() : '';
+        const normVal = normalizeText(rawVal);
+
+        if (rawVal.length >= 2 && normVal.startsWith(targetStart)) {
+          earned += 10;
+          details.push(`✔ ${cat}: ${rawVal} (+10)`);
+        } else {
+          details.push(`✘ ${cat}: ${rawVal || 'فارغ'} (0)`);
+        }
+      });
+
+      addScore(state.turnIndex, earned, 1);
+      if (earned > 0) sfxCorrect(); else sfxWrong();
+
+      const fb = document.getElementById('ihnbFeedback');
+      fb.className = `msg ${earned > 0 ? 'ok' : 'bad'}`;
+      fb.innerHTML = `
+        <div>${isTimeout ? '⏰ انتهى الوقت!' : 'تم احتساب النتيجة:'} مجموع هذا الدور = <strong>${earned}</strong> نقطة</div>
+        <div style="margin-top:6px; font-size:0.88rem;">${details.join(' | ')}</div>
+        <div style="margin-top:12px;">
+          <button class="btn" onclick="advanceTurn()">التالي ▶</button>
+        </div>
+      `;
+      fb.classList.remove('hidden');
+      renderScoreboard();
+    }
+
+    function renderCharadesStage() {
+      const pool = CHARADES_BANK[state.difficulty] || CHARADES_BANK.easy;
+      state.charadesWord = pool[Math.floor(Math.random() * pool.length)];
+
+      document.getElementById('gameStage').innerHTML = `
+        <h2 class="section-title">🎭 بدون كلام — الراوند ${state.currentRound} من 3</h2>
+        <p style="color:var(--muted); margin-top:0;">الفريق يمثل الكلمة بدون صوت أو كلام، وبمجرد الضغط على صح أو خطأ ينتهي دور الفريق فوراً.</p>
+        <div style="background:rgba(79,70,229,0.08); border:1px solid rgba(79,70,229,0.25); padding:18px; border-radius:16px; text-align:center; margin:14px 0;">
+          <div style="font-size:0.85rem; color:var(--primary); font-weight:700;">الكلمة المطلوب تمثيلها:</div>
+          <div style="font-size:1.65rem; font-weight:900; margin-top:6px;">${escapeHtml(state.charadesWord)}</div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-success" onclick="resolveCharades(true)">✔ إجابة صح (+15)</button>
+          <button class="btn btn-danger" onclick="resolveCharades(false)">✘ إجابة خطأ (0)</button>
+        </div>
+      `;
+    }
+
+    function resolveCharades(isCorrect) {
+      if (isCorrect) {
+        sfxCorrect();
+        addScore(state.turnIndex, 15, state.currentRound);
+      } else {
+        sfxWrong();
+      }
+      renderScoreboard();
+      advanceTurn();
+    }
+
+    function renderTriviaStage() {
+      const pool = TRIVIA_BANK[state.difficulty] || TRIVIA_BANK.easy;
+      state.currentTrivia = pool[state.triviaIndex % pool.length];
+      state.triviaIndex += 1;
+      state.triviaAnswered = false;
+
+      const options = [...state.currentTrivia.options].sort(() => Math.random() - 0.5);
+
+      document.getElementById('gameStage').innerHTML = `
+        <h2 class="section-title">🧠 أسئلة عامة — الراوند ${state.currentRound} من 3</h2>
+        <div style="font-size:1.25rem; font-weight:800; margin-top:8px;">${escapeHtml(state.currentTrivia.q)}</div>
+        <div class="options-grid">
+          ${options.map(opt => `
+            <button class="option-btn" onclick="answerTrivia(this, '${escapeHtml(opt)}')">${escapeHtml(opt)}</button>
+          `).join('')}
+        </div>
+        <div id="triviaFeedback" class="msg hidden"></div>
+      `;
+    }
+
+    function answerTrivia(btnEl, chosen) {
+      if (state.triviaAnswered) return;
+      state.triviaAnswered = true;
+      stopTimer();
+
+      const correctAns = state.currentTrivia.ans;
+      const isRight = (chosen === correctAns);
+
+      document.querySelectorAll('#gameStage .option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correctAns) b.classList.add('correct');
+        else if (b === btnEl && !isRight) b.classList.add('wrong');
+      });
+
+      if (isRight) {
+        sfxCorrect();
+        addScore(state.turnIndex, 10, state.currentRound);
+      } else {
+        sfxWrong();
+      }
+
+      renderScoreboard();
+
+      const fb = document.getElementById('triviaFeedback');
+      fb.className = `msg ${isRight ? 'ok' : 'bad'}`;
+      fb.innerHTML = `
+        <div>${isRight ? '✔ إجابة صحيحة! (+10 نقاط)' : `✘ إجابة خاطئة! الإجابة الصحيحة: <strong>${escapeHtml(correctAns)}</strong>`}</div>
+        <div style="margin-top:10px;"><button class="btn" onclick="advanceTurn()">الدور التالي ▶</button></div>
+      `;
+      fb.classList.remove('hidden');
+    }
+
+    function renderRiddleStage(forceFail = false) {
+      if (!state.currentRiddle || state.riddleSolved || state.riddleFailed) {
+        const pool = RIDDLES_BANK[state.difficulty] || RIDDLES_BANK.easy;
+        state.currentRiddle = pool[state.riddleIndex % pool.length];
+        state.riddleIndex += 1;
+        state.riddleAttempts = 3;
+        state.riddleSolved = false;
+        state.riddleFailed = false;
+      }
+
+      if (forceFail) {
+        state.riddleFailed = true;
+        state.riddleAttempts = 0;
+      }
+
+      const ended = state.riddleSolved || state.riddleFailed;
+
+      document.getElementById('gameStage').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 class="section-title" style="margin:0;">🧩 ألغاز وفوازير</h2>
+          <span class="pill">المحاولات المتبقية: <strong style="margin-right:4px;">${state.riddleAttempts}</strong> / 3</span>
+        </div>
+
+        <div style="font-size:1.22rem; font-weight:800; margin:14px 0;">${escapeHtml(state.currentRiddle.q)}</div>
+
+        ${!ended ? `
+          <div class="inline-form">
+            <input type="text" id="riddleAnswerInput" placeholder="اكتب تخمينك هنا..." onkeydown="if(event.key==='Enter') submitRiddleGuess()" />
+            <button class="btn btn-success" onclick="submitRiddleGuess()">إرسال التخمين</button>
+          </div>
+        ` : ''}
+
+        <div id="riddleStatusBox" class="msg ${state.riddleSolved ? 'ok' : ended ? 'bad' : ''}" style="${ended ? '' : 'display:none;'}">
+          ${state.riddleSolved ? `
+            <div>🎉 أحسنت! حليت اللغز وحصلت على <strong>20</strong> نقطة!</div>
+            <div style="margin-top:6px;">الحل الصحيح: <strong>${escapeHtml(state.currentRiddle.ans)}</strong></div>
+            <div style="margin-top:12px;"><button class="btn" onclick="nextRiddleTurn()">اللاعب/الفريق التالي ▶</button></div>
+          ` : state.riddleFailed ? `
+            <div>❌ انتهت المحاولات الثلاث — <strong>أنت خسران</strong> في هذا اللغز!</div>
+            <div style="margin-top:6px;">الحل الصحيح: <strong>${escapeHtml(state.currentRiddle.ans)}</strong></div>
+            <div style="margin-top:12px;"><button class="btn" onclick="nextRiddleTurn()">اللاعب/الفريق التالي ▶</button></div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function submitRiddleGuess() {
+      if (state.riddleSolved || state.riddleFailed) return;
+      const input = document.getElementById('riddleAnswerInput');
+      const guess = normalizeText(input ? input.value : '');
+      if (!guess) return;
+
+      const valid = state.currentRiddle.keywords.some(k => guess.includes(normalizeText(k)));
+
+      if (valid) {
+        stopTimer();
+        sfxCorrect();
+        state.riddleSolved = true;
+        addScore(state.turnIndex, 20, 1);
+        renderScoreboard();
+        renderRiddleStage(false);
+      } else {
+        sfxWrong();
+        state.riddleAttempts -= 1;
+        if (state.riddleAttempts <= 0) {
+          stopTimer();
+          state.riddleAttempts = 0;
+          state.riddleFailed = true;
+          renderRiddleStage(true);
+        } else {
+          renderRiddleStage(false);
+          const box = document.getElementById('riddleStatusBox');
+          box.style.display = 'block';
+          box.className = 'msg bad';
+          box.textContent = `✘ تخمين غير صحيح! باقي لك ${state.riddleAttempts} محاولات فقط.`;
+        }
+      }
+    }
+
+    function nextRiddleTurn() {
+      state.currentRiddle = null;
+      advanceTurn();
+    }
+
+    function renderScoreboard() {
+      const usesThreeRounds = (state.game === 'charades' || state.game === 'trivia');
+      const sorted = [...state.participants].sort((a, b) => b.total - a.total);
+
+      document.getElementById('scoreboardContainer').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>المركز</th>
+              <th>الاسم</th>
+              ${usesThreeRounds ? '<th>راوند 1</th><th>راوند 2</th><th>راوند 3</th>' : ''}
+              <th>المجموع</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sorted.map((p, i) => `
+              <tr>
+                <td>#${i + 1}</td>
+                <td><strong>${escapeHtml(p.name)}</strong></td>
+                ${usesThreeRounds ? `<td>${p.rounds[0]}</td><td>${p.rounds[1]}</td><td>${p.rounds[2]}</td>` : ''}
+                <td><strong style="color:var(--accent);">${p.total}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function finishGame() {
+      stopTimer();
+      sfxWin();
+      document.getElementById('playScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.remove('hidden');
+
+      const ranked = [...state.participants].sort((a, b) => b.total - a.total);
+      const medals = ['🥇 الأول', '🥈 الثاني', '🥉 الثالث'];
+
+      document.getElementById('podiumContainer').innerHTML = `
+        <div class="grid-2">
+          ${ranked.map((p, idx) => `
+            <div class="cat-box" style="padding:14px;">
+              <div style="font-size:0.9rem; color:var(--muted); font-weight:800;">${medals[idx] || `المركز #${idx + 1}`}</div>
+              <div style="font-size:1.25rem; font-weight:900; margin-top:4px;">${escapeHtml(p.name)}</div>
+              <div style="font-size:1.05rem; color:var(--accent); font-weight:800; margin-top:4px;">${p.total} نقطة</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const tieBox = document.getElementById('tieBreakerBox');
+      const topScore = ranked[0]?.total ?? 0;
+      const tiedTop = ranked.filter(p => p.total === topScore);
+
+      if (tiedTop.length > 1) {
+        state.tieParticipants = tiedTop;
+        state.tieRound = 1;
+        tieBox.classList.remove('hidden');
+        renderTieBreaker();
+      } else {
+        tieBox.classList.add('hidden');
+      }
+    }
+
+    function renderTieBreaker() {
+      const tieBox = document.getElementById('tieBreakerBox');
+      const names = state.tieParticipants.map(p => escapeHtml(p.name)).join(' × ');
+      tieBox.innerHTML = `
+        <div class="msg" style="background:rgba(217,119,6,0.12); border-color:rgba(217,119,6,0.35);">
+          <div style="font-size:1.05rem;">⚖️ تعادل في النقاط بين: <strong>${names}</strong></div>
+          <div style="margin-top:8px; font-size:0.92rem; color:#92400e;">جولة كسر التعادل السريعة — اختر الفائز بالجولة الفاصلة:</div>
+          <div class="pill-row">
+            ${state.tieParticipants.map(p => `
+              <button class="btn btn-warning" onclick="awardTieWinner('${escapeHtml(p.name)}')">🏆 فوز ${escapeHtml(p.name)} (+5)</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function awardTieWinner(winnerName) {
+      sfxCorrect();
+      const target = state.participants.find(p => p.name === winnerName);
+      if (target) {
+        target.total += 5;
+      }
+      finishGame();
+    }
+
+    renderSetupLists();
+  </script>
+</body>
+</html>
