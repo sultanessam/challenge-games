@@ -1266,6 +1266,111 @@
 </script>
     
   </script>
+  <script type="module">
+  import { ref, update } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+  const waitForRooms = setInterval(() => {
+    if (!window.firebaseRooms) return;
+    clearInterval(waitForRooms);
+
+    const startBtn = Array.from(document.querySelectorAll("button")).find((b) =>
+      b.textContent.includes("ابدأ اللعب")
+    );
+    const parentBox = startBtn ? startBtn.parentElement : document.body;
+
+    const roomBox = document.createElement("div");
+    roomBox.id = "onlineRoomsBox";
+    roomBox.style.cssText =
+      "margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,0.85);border:1px solid rgba(15,23,42,0.12);";
+
+    roomBox.innerHTML = `
+      <div style="font-weight:700;margin-bottom:8px;">🌐 غرف اللعب أونلاين</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input id="roomCodeInput" type="text" placeholder="رمز الغرفة (مثال: 1234)" maxlength="12"
+          style="flex:1;min-width:150px;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;" />
+        <button id="createRoomBtn" type="button"
+          style="padding:10px 14px;border-radius:10px;border:0;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;">
+          إنشاء غرفة
+        </button>
+        <button id="joinRoomBtn" type="button"
+          style="padding:10px 14px;border-radius:10px;border:0;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">
+          دخول غرفة
+        </button>
+      </div>
+      <div id="roomStatusText" style="margin-top:8px;font-size:13px;color:#334155;">
+        غير متصل بغرفة أونلاين
+      </div>
+    `;
+
+    if (startBtn) {
+      parentBox.insertBefore(roomBox, startBtn);
+    } else {
+      document.body.appendChild(roomBox);
+    }
+
+    const codeInput = document.getElementById("roomCodeInput");
+    const createBtn = document.getElementById("createRoomBtn");
+    const joinBtn = document.getElementById("joinRoomBtn");
+    const statusText = document.getElementById("roomStatusText");
+
+    let currentRoom = "";
+    let unsubscribe = null;
+
+    function getCurrentState() {
+      const inputs = Array.from(document.querySelectorAll("input:not(#roomCodeInput)"));
+      const players = inputs
+        .map((i) => i.value.trim())
+        .filter(Boolean);
+
+      return {
+        players,
+        updatedAt: Date.now()
+      };
+    }
+
+    function startSync(roomCode, isHost) {
+      currentRoom = roomCode;
+      if (typeof unsubscribe === "function") unsubscribe();
+
+      statusText.textContent = isHost
+        ? `تم إنشاء الغرفة (${roomCode}) — أرسل الرمز لأخوياك`
+        : `تم الدخول للغرفة (${roomCode}) — متزامن أونلاين`;
+
+      unsubscribe = window.firebaseRooms.listenRoom(roomCode, (data) => {
+        if (!data) return;
+        statusText.textContent = `غرفة نشطة: ${roomCode} (آخر تحديث: ${new Date(
+          data.updatedAt || Date.now()
+        ).toLocaleTimeString()})`;
+      });
+
+      document.addEventListener("input", () => {
+        if (!currentRoom) return;
+        window.firebaseRooms.updateRoom(currentRoom, getCurrentState());
+      });
+    }
+
+    createBtn.addEventListener("click", async () => {
+      const code = (codeInput.value.trim() || Math.floor(1000 + Math.random() * 9000).toString()).toUpperCase();
+      codeInput.value = code;
+      await window.firebaseRooms.createRoom(code, getCurrentState());
+      startSync(code, true);
+    });
+
+    joinBtn.addEventListener("click", async () => {
+      const code = codeInput.value.trim().toUpperCase();
+      if (!code) {
+        statusText.textContent = "اكتب رمز الغرفة أولاً للدخول";
+        return;
+      }
+      const roomData = await window.firebaseRooms.joinRoom(code);
+      if (!roomData) {
+        statusText.textContent = `الغرفة (${code}) غير موجودة — تأكد من الرمز أو أنشئها أولاً`;
+        return;
+      }
+      startSync(code, false);
+    });
+  }, 200);
+</script>
   
 </body>
 </html>
